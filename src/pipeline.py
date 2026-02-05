@@ -25,6 +25,7 @@ from src.readers.api_reader import APIReader
 from src.transformers.filter_transformer import FilterTransformer
 from src.transformers.attribute_mapper import AttributeMapper
 from src.transformers.reproject_transformer import ReprojectTransformer
+from src.transformers.staffing_classifier import StaffingClassifier
 from src.writers.geojson_writer import GeoJSONWriter
 from src.writers.csv_writer import CSVWriter
 
@@ -43,6 +44,7 @@ TRANSFORMERS = {
     "filter": FilterTransformer,
     "attribute_mapper": AttributeMapper,
     "reproject": ReprojectTransformer,
+    "staffing_classifier": StaffingClassifier,
 }
 
 WRITERS = {

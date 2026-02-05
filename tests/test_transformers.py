@@ -8,6 +8,7 @@ import pytest
 
 from src.transformers.filter_transformer import FilterTransformer
 from src.transformers.attribute_mapper import AttributeMapper
+from src.transformers.staffing_classifier import StaffingClassifier
 
 
 class TestFilterTransformer:
@@ -98,3 +99,33 @@ class TestAttributeMapper:
         mapper = AttributeMapper(mapping={})
         result = mapper.transform(features)
         assert result[0] == {"a": 1, "b": 2}
+
+
+class TestStaffingClassifier:
+    """Tests for the Staffing Classifier Transformer."""
+
+    def test_assigns_staffing_levels(self):
+        """Classify features into high/medium/low buckets."""
+        features = [
+            {"staff_count": 45},
+            {"staff_count": 30},
+            {"staff_count": 10},
+            {"staff_count": None},
+            {"staff_count": "40"},
+            {"staff_count": "not a number"},
+        ]
+        classifier = StaffingClassifier()
+        result = classifier.transform(features)
+        assert [f["staffing_level"] for f in result] == [
+            "high",
+            "medium",
+            "low",
+            "low",
+            "high",
+            "low",
+        ]
+
+    def test_invalid_threshold_order_raises(self):
+        """High threshold must be >= medium threshold."""
+        with pytest.raises(ValueError):
+            StaffingClassifier(high_threshold=20, medium_threshold=30)

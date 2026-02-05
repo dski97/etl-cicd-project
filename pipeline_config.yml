@@ -47,6 +47,11 @@ pipeline:
           - "career"
           - "combination"
 
+    - type: staffing_classifier
+      params:
+        # Add staffing_level classification for downstream use
+        field: "staff_count"
+
   # ── WRITER ──────────────────────────────────────────────
   # FME equivalent: adding a GeoJSON Writer to the canvas
   writer:
