@@ -1,0 +1,16 @@
+station_id,name,address,city,state,longitude,latitude,station_type,personnel_count,has_hazmat
+FS001,Central Fire Station,100 Main St,Hartford,CT,-72.6823,41.7637,career,45,true
+FS002,North End Station,250 N Main St,Hartford,CT,-72.6795,41.7845,career,32,false
+FS003,South Meadows Station,400 Airport Rd,Hartford,CT,-72.6534,41.7321,career,28,true
+FS004,West Hartford Station 1,20 Prospect Ave,West Hartford,CT,-72.7420,41.7620,career,38,false
+FS005,Southington HQ,196 Main St,Southington,CT,-72.8773,41.5960,combination,42,true
+FS006,Plantsville Station,40 West Main St,Southington,CT,-72.8912,41.5795,volunteer,22,false
+FS007,Milldale Station,111 Canal St,Southington,CT,-72.9034,41.5632,volunteer,18,false
+FS008,Cheshire Station 1,240 Maple Ave,Cheshire,CT,-72.9007,41.4989,combination,35,true
+FS009,Meriden Fire HQ,245 East Main St,Meriden,CT,-72.7923,41.5368,career,52,true
+FS010,Wolcott Volunteer FD,48 Todd Rd,Wolcott,CT,-72.9700,41.6024,volunteer,15,false
+FS011,Bristol Central,100 N Main St,Bristol,CT,-72.9462,41.6718,career,40,true
+FS012,Plainville Station 1,5 Whiting St,Plainville,CT,-72.8582,41.6744,combination,28,false
+FS013,New Britain HQ,40 Bedford St,New Britain,CT,-72.7812,41.6612,career,55,true
+FS014,Farmington Station 1,34 Main St,Farmington,CT,-72.8318,41.7197,combination,30,false
+FS015,Berlin Station 1,239 Kensington Rd,Berlin,CT,-72.7456,41.6215,combination,25,true

@@ -1,0 +1,48 @@
+# ──────────────────────────────────────────────────────────
+# GitLab CI/CD Pipeline
+# ──────────────────────────────────────────────────────────
+# This is the GitLab equivalent of .github/workflows/ci.yml.
+# Compare the two to understand the differences in syntax.
+#
+# Key differences from GitHub Actions:
+#   - GitLab uses "stages" instead of separate job files
+#   - GitLab uses "script" instead of "run"
+#   - GitLab has built-in "artifacts" per job
+#   - GitLab uses "rules" instead of "on" for triggers
+# ──────────────────────────────────────────────────────────
+
+# Define the order of stages
+stages:
+  - lint
+  - test
+  - run
+
+# Default settings for all jobs
+default:
+  image: python:3.11-slim
+  before_script:
+    - pip install -r requirements.txt
+
+# ── LINT ──────────────────────────────────────────────────
+lint:
+  stage: lint
+  script:
+    - flake8 src/ tests/ --count --show-source --statistics
+
+# ── TEST ──────────────────────────────────────────────────
+test:
+  stage: test
+  script:
+    - pytest tests/ -v --tb=short
+
+# ── RUN PIPELINE ──────────────────────────────────────────
+run-pipeline:
+  stage: run
+  script:
+    - python src/pipeline.py
+  artifacts:
+    paths:
+      - data/output/
+    expire_in: 7 days
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"

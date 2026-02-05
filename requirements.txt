@@ -1,0 +1,12 @@
+# Core dependencies
+pyyaml>=6.0
+requests>=2.31
+
+# Testing
+pytest>=7.4
+
+# Linting
+flake8>=6.1
+
+# GIS (for future exercises)
+pyproj>=3.6

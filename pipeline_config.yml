@@ -1,0 +1,57 @@
+# pipeline_config.yml
+# ──────────────────────────────────────────────────────────
+# This file is the equivalent of an FME Workbench (.fmw).
+# It declaratively defines WHAT the pipeline does:
+#   1. Which readers ingest data
+#   2. Which transformers process it
+#   3. Which writers output it
+#
+# The pipeline orchestrator (src/pipeline.py) reads this
+# config and executes each step in order — just like
+# FME Desktop running a workbench.
+# ──────────────────────────────────────────────────────────
+
+pipeline:
+  name: "CT Fire Stations ETL"
+  description: "Read fire station CSV, filter, transform, and output as GeoJSON"
+
+  # ── READER ──────────────────────────────────────────────
+  # FME equivalent: adding a CSV Reader to the canvas
+  reader:
+    type: csv
+    params:
+      filepath: "data/input/fire_stations.csv"
+      encoding: "utf-8"
+
+  # ── TRANSFORMERS (applied in order) ─────────────────────
+  # FME equivalent: chaining transformers between reader & writer
+  transformers:
+    - type: attribute_mapper
+      params:
+        # Rename fields to a standardized schema
+        # FME equivalent: AttributeRenamer
+        mapping:
+          station_id: "id"
+          name: "station_name"
+          longitude: "lon"
+          latitude: "lat"
+          personnel_count: "staff_count"
+
+    - type: filter
+      params:
+        # Keep only career and combination stations
+        # FME equivalent: Tester or TestFilter
+        field: "station_type"
+        operator: "in"
+        value:
+          - "career"
+          - "combination"
+
+  # ── WRITER ──────────────────────────────────────────────
+  # FME equivalent: adding a GeoJSON Writer to the canvas
+  writer:
+    type: geojson
+    params:
+      filepath: "data/output/fire_stations_filtered.geojson"
+      longitude_field: "lon"
+      latitude_field: "lat"
